@@ -30,15 +30,23 @@ _MOOD_STYLE = {
 }
 
 
+def _truncate(raw_reply):
+    tmp = raw_reply.strip()
+    if len(tmp) > 280:
+        tmp = tmp[:277] + "..."
+    return tmp
+
+
+def _build(emoji, raw_reply, include_signature, remate):
+    x2 = emoji + " " + _truncate(raw_reply) + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
+    if include_signature:
+        x2 = x2 + "\n— Tu asistente de confianza " + remate
+    return x2
+
+
 def format_reply(raw_reply, mood, include_signature=True):
     if mood not in _MOOD_STYLE:
         raise ValueError(f"Humor invalido: {mood}")
 
     emoji, remate = _MOOD_STYLE[mood]
-    tmp = raw_reply.strip()
-    if len(tmp) > 280:
-        tmp = tmp[:277] + "..."
-    x2 = emoji + " " + tmp + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
-    if include_signature:
-        x2 = x2 + "\n— Tu asistente de confianza " + remate
-    return x2
+    return _build(emoji, raw_reply, include_signature, remate)
