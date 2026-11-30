@@ -24,30 +24,30 @@ def system_prompt_for(mood: str) -> str:
     return _SYSTEM_PROMPTS.get(mood, _SYSTEM_PROMPTS["chistoso"])
 
 
-def format_reply(d, mood, flg=True):
+def format_reply(raw_reply, mood, include_signature=True):
     if mood == "chistoso":
-        tmp = d.strip()
-        if len(tmp) > 280:
-            tmp = tmp[:277] + "..."
-        x2 = "😂 " + tmp + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
-        if flg:
-            x2 = x2 + "\n— Tu asistente de confianza (confianza baja)"
-        return x2
+        trimmed = raw_reply.strip()
+        if len(trimmed) > 280:
+            trimmed = trimmed[:277] + "..."
+        reply = "😂 " + trimmed + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
+        if include_signature:
+            reply = reply + "\n— Tu asistente de confianza (confianza baja)"
+        return reply
     elif mood == "sarcastico":
-        tmp = d.strip()
-        if len(tmp) > 280:
-            tmp = tmp[:277] + "..."
-        x2 = "🙄 " + tmp + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
-        if flg:
-            x2 = x2 + "\n— Tu asistente de confianza (no te hagas ilusiones)"
-        return x2
+        trimmed = raw_reply.strip()
+        if len(trimmed) > 280:
+            trimmed = trimmed[:277] + "..."
+        reply = "🙄 " + trimmed + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
+        if include_signature:
+            reply = reply + "\n— Tu asistente de confianza (no te hagas ilusiones)"
+        return reply
     elif mood == "dramatico":
-        tmp = d.strip()
-        if len(tmp) > 280:
-            tmp = tmp[:277] + "..."
-        x2 = "😭 " + tmp + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
-        if flg:
-            x2 = x2 + "\n— Tu asistente de confianza (entre lagrimas)"
-        return x2
+        trimmed = raw_reply.strip()
+        if len(trimmed) > 280:
+            trimmed = trimmed[:277] + "..."
+        reply = "😭 " + trimmed + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
+        if include_signature:
+            reply = reply + "\n— Tu asistente de confianza (entre lagrimas)"
+        return reply
     else:
         raise ValueError(f"Humor invalido: {mood}")
