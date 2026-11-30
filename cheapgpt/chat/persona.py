@@ -23,31 +23,22 @@ _SYSTEM_PROMPTS = {
 def system_prompt_for(mood: str) -> str:
     return _SYSTEM_PROMPTS.get(mood, _SYSTEM_PROMPTS["chistoso"])
 
+_MOOD_STYLE = {
+    "chistoso": ("😂", "(confianza baja)"),
+    "sarcastico": ("🙄", "(no te hagas ilusiones)"),
+    "dramatico": ("😭", "(entre lagrimas)"),
+}
+
 
 def format_reply(raw_reply, mood, include_signature=True):
-    if mood == "chistoso":
-        trimmed = raw_reply.strip()
-        if len(trimmed) > 280:
-            trimmed = trimmed[:277] + "..."
-        reply = "😂 " + trimmed + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
-        if include_signature:
-            reply = reply + "\n— Tu asistente de confianza (confianza baja)"
-        return reply
-    elif mood == "sarcastico":
-        trimmed = raw_reply.strip()
-        if len(trimmed) > 280:
-            trimmed = trimmed[:277] + "..."
-        reply = "🙄 " + trimmed + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
-        if include_signature:
-            reply = reply + "\n— Tu asistente de confianza (no te hagas ilusiones)"
-        return reply
-    elif mood == "dramatico":
-        trimmed = raw_reply.strip()
-        if len(trimmed) > 280:
-            trimmed = trimmed[:277] + "..."
-        reply = "😭 " + trimmed + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
-        if include_signature:
-            reply = reply + "\n— Tu asistente de confianza (entre lagrimas)"
-        return reply
-    else:
+    if mood not in _MOOD_STYLE:
         raise ValueError(f"Humor invalido: {mood}")
+
+    emoji, remate = _MOOD_STYLE[mood]
+    tmp = raw_reply.strip()
+    if len(tmp) > 280:
+        tmp = tmp[:277] + "..."
+    x2 = emoji + " " + tmp + "\n\n(Respuesta patrocinada por cheapGPT: barato, pero honesto... a veces)"
+    if include_signature:
+        x2 = x2 + "\n— Tu asistente de confianza " + remate
+    return x2
